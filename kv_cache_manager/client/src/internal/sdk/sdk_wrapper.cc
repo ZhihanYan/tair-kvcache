@@ -225,8 +225,7 @@ ClientErrorCode SdkWrapper::UpdateTairMempoolSdkConfig(const std::shared_ptr<Sdk
         // For TairMempool, regist_span is optional (only needed for shared memory registration)
         return ER_OK;
     }
-    if (span->fd >= 0) {
-        config->set_shm_fd(span->fd);
+    if (span->base != nullptr) {
         config->set_shm_size(span->size);
         config->set_client_base(span->base);
     }
